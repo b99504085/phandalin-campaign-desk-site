@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15120f">
+  <title>凡戴林戰役桌面</title>
+  <link rel="stylesheet" href="styles.css?v=21">
+</head>
+<body>
+  <div class="language-switcher" id="languageSwitcher">
+    <button class="language-button" id="languageButton" type="button"
+      aria-haspopup="menu" aria-expanded="false" aria-controls="languageMenu">
+      <span id="languageButtonLabel">中文</span>
+      <span class="language-chevron" aria-hidden="true">▾</span>
+    </button>
+    <div class="language-menu" id="languageMenu" role="menu" hidden>
+      <button type="button" role="menuitemradio" data-language="zh" aria-checked="true">中文</button>
+      <button type="button" role="menuitemradio" data-language="en" aria-checked="false">English</button>
+    </div>
+  </div>
+  <div class="scene-backdrop" id="sceneBackdrop"></div>
+  <div class="scene-vignette"></div>
+  <section id="startScreen" class="start-screen" aria-label="開始畫面" data-i18n-aria-label="startScreen">
+    <div class="start-screen-shade"></div>
+    <div class="start-menu">
+      <p class="eyebrow">DUNGEONS & DRAGONS · 5E 2024</p>
+      <h1 data-i18n="campaignTitle">凡戴林的失落礦坑</h1>
+      <p class="start-subtitle">THE LOST MINE OF PHANDELVER</p>
+      <div id="startProgress" class="start-progress"></div>
+      <button id="newAdventureButton" type="button" data-i18n="newAdventure">新的冒險</button>
+      <button id="continueJourneyButton" type="button" class="primary" data-i18n="continueJourney">繼續旅程</button>
+    </div>
+  </section>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">F</span>
+        <div>
+          <p class="eyebrow">THE LOST MINE OF PHANDELVER</p>
+          <h1 data-i18n="campaignDesk">凡戴林戰役桌面</h1>
+        </div>
+      </div>
+      <div class="scene-title">
+        <span id="sceneMood" class="mood-dot"></span>
+        <div>
+          <strong id="sceneTitle">巴爾騰交易站</strong>
+          <small id="sceneSubtitle">凡戴林鎮・午後</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="adjustmentButton" aria-label="手動調整數值" title="手動調整數值"
+          data-i18n="adjustIcon" data-i18n-title="adjustValues" data-i18n-aria-label="adjustValues">調</button>
+        <button class="icon-btn" id="audioButton" aria-label="切換環境音樂" title="環境音樂"
+          data-i18n="audioIcon" data-i18n-title="audio" data-i18n-aria-label="audio">音</button>
+        <button class="icon-btn" id="diceButton" aria-label="開啟擲骰器" title="擲骰器"
+          data-i18n="diceIcon" data-i18n-title="dice" data-i18n-aria-label="dice">骰</button>
+        <button class="icon-btn" id="saveButton" aria-label="存檔與讀檔" title="存檔與讀檔"
+          data-i18n="saveIcon" data-i18n-title="saveLoad" data-i18n-aria-label="saveLoad">存</button>
+        <button class="icon-btn" id="settingsButton" aria-label="設定" title="設定"
+          data-i18n="settingsIcon" data-i18n-title="settings" data-i18n-aria-label="settings">設</button>
+      </div>
+    </header>
+
+    <nav class="mobile-tabs" aria-label="主要功能" data-i18n-aria-label="mainNav">
+      <button data-mobile-panel="party" data-i18n="party" aria-label="打開隊伍面板" data-i18n-aria-label="openPartyPanel">隊伍</button>
+      <button data-mobile-panel="story" class="active" data-i18n="adventure" aria-label="回到冒險" data-i18n-aria-label="backToAdventure">冒險</button>
+      <button data-mobile-panel="journal" data-i18n="journal" aria-label="打開背包與筆記" data-i18n-aria-label="openJournalPanel">日誌</button>
+    </nav>
+
+    <button id="mobilePanelBackdrop" class="mobile-panel-backdrop" type="button" aria-label="關閉側邊面板" data-i18n-aria-label="closeSidePanel" hidden></button>
+
+    <main class="game-layout" id="gameLayout">
+      <aside class="side-panel party-panel" data-panel="party">
+        <button class="panel-collapse-button" type="button" data-collapse-panel="party"
+          aria-label="收合隊伍側欄" data-i18n-aria-label="collapsePartyPanel" aria-expanded="true">
+          <span class="panel-collapse-icon">‹</span>
+          <span class="panel-collapse-label" data-i18n="party">隊伍</span>
+        </button>
+        <div class="panel-content">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">ADVENTURING PARTY</p>
+              <h2 data-i18n="partyStatus">隊伍狀態</h2>
+            </div>
+            <span class="level-badge" id="partyLevelBadge">Lv. 2</span>
+          </div>
+          <div id="characterCards" class="character-cards"></div>
+          <section class="mini-section" id="companionSection">
+            <div class="section-title-row">
+              <h3 data-i18n="companions">同行者</h3>
+              <span class="soft-label">NPC</span>
+            </div>
+            <div id="companionList" class="companion-list"></div>
+          </section>
+          <section class="mini-section party-summary">
+            <h3 data-i18n="partyResources">隊伍資源</h3>
+            <div class="resource-row">
+              <span data-i18n="gold">金幣</span>
+              <span class="resource-value"><strong id="partyGold">60 gp</strong><button type="button" id="partyLedgerButton" data-i18n="details">明細</button></span>
+            </div>
+            <div class="resource-row"><span>治療藥水</span><strong id="potionCount">2</strong></div>
+            <div class="resource-row"><span>口糧</span><strong id="rationCount">10 天</strong></div>
+          </section>
+        </div>
+      </aside>
+
+      <section class="story-panel" data-panel="story">
+        <div class="story-font-controls" aria-label="冒險文字大小" data-i18n-aria-label="storyFontSize">
+          <button type="button" id="decreaseStoryFont" aria-label="縮小冒險文字" data-i18n-aria-label="decreaseStoryFont">A−</button>
+          <output id="storyFontSize" aria-live="polite">18</output>
+          <button type="button" id="increaseStoryFont" aria-label="放大冒險文字" data-i18n-aria-label="increaseStoryFont">A＋</button>
+        </div>
+        <div class="story-scroll" id="storyScroll">
+          <div class="chapter-mark">
+            <span id="chapterLabel">第二章</span>
+            <strong id="chapterTitle">凡戴林的陰影</strong>
+          </div>
+          <div id="storyFeed" class="story-feed" aria-live="polite"></div>
+          <div id="choiceList" class="choice-list"></div>
+        </div>
+        <form id="actionForm" class="action-box">
+          <div class="active-speaker">
+            <button type="button" id="speakerToggle" class="speaker-button">
+              <span id="speakerInitial">隊</span>
+            </button>
+            <div>
+              <small data-i18n="actingCharacter">行動角色</small>
+              <strong id="speakerName">全隊</strong>
+            </div>
+          </div>
+          <textarea id="actionInput" rows="2" placeholder="描述你們想做什麼，或直接對 NPC 說話..."
+            data-i18n-placeholder="actionPlaceholder" required></textarea>
+          <button type="submit" class="send-button" id="sendButton">
+            <span data-i18n="takeAction">採取行動</span>
+            <kbd>Ctrl ↵</kbd>
+          </button>
+        </form>
+      </section>
+
+      <aside class="side-panel journal-panel" data-panel="journal">
+        <button class="panel-collapse-button" type="button" data-collapse-panel="journal"
+          aria-label="展開背包與筆記側欄" data-i18n-aria-label="expandJournalPanel" aria-expanded="false">
+          <span class="panel-collapse-icon">‹</span>
+          <span class="panel-collapse-label" data-i18n="backpackNotes">背包與筆記</span>
+        </button>
+        <div class="panel-content">
+          <div class="journal-tabs" role="tablist">
+            <button class="active" data-tab="quests" data-i18n="quests">任務</button>
+            <button data-tab="inventory" data-i18n="sharedInventory">共用物品</button>
+            <button data-tab="chronicle" data-i18n="chronicle">紀事</button>
+          </div>
+          <div id="questsTab" class="tab-page active"></div>
+          <div id="inventoryTab" class="tab-page"></div>
+          <div id="chronicleTab" class="tab-page"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <dialog id="characterDialog" class="game-dialog character-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <div id="characterDetail"></div>
+    <div id="rulesTooltip" class="rules-tooltip" role="tooltip" hidden>
+      <strong></strong>
+      <p></p>
+    </div>
+  </dialog>
+
+  <dialog id="npcDialog" class="game-dialog npc-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <div id="npcDetail"></div>
+  </dialog>
+
+  <dialog id="mapDialog" class="game-dialog map-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <p class="eyebrow">TOWN MAP</p>
+    <h2 id="mapTitle">凡戴林鎮地圖</h2>
+    <img id="mapImage" src="assets/phandalin-town-map.png" alt="凡戴林鎮地圖">
+  </dialog>
+
+  <dialog id="newAdventureDialog" class="game-dialog new-adventure-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <p class="eyebrow">NEW ADVENTURE</p>
+    <h2 data-i18n="createNewParty">建立新手冒險隊伍</h2>
+    <p class="new-adventure-intro" data-i18n="newAdventureIntro">先決定兩位角色的名稱、代稱、種族與職業。系統會自動準備適合新手的一級能力、裝備與法術，接著從無冬城的岡德倫委託開始。</p>
+    <div class="new-character-grid">
+      <section class="new-character-card" data-new-character="1">
+        <span class="new-character-number" data-i18n="characterOne">角色一</span>
+        <label><span data-i18n="characterName">角色名稱</span> <input id="newCharacterName1" value="艾登" maxlength="30"></label>
+        <label><span data-i18n="pronoun">代稱</span>
+          <select id="newCharacterGender1">
+            <option value="男性">他</option>
+            <option value="女性">她</option>
+            <option value="中性">他們</option>
+          </select>
+        </label>
+        <label><span data-i18n="ancestry">種族</span>
+          <select id="newCharacterAncestry1">
+            <option value="人類">人類・適應力強</option>
+            <option value="木精靈" selected>木精靈・敏捷探索</option>
+            <option value="高等精靈">高等精靈・魔法天賦</option>
+            <option value="丘陵矮人">丘陵矮人・堅韌可靠</option>
+            <option value="輕足半身人">輕足半身人・幸運靈巧</option>
+          </select>
+        </label>
+        <label><span data-i18n="className">職業</span>
+          <select id="newCharacterClass1">
+            <option value="戰士">戰士・最容易上手</option>
+            <option value="遊俠" selected>遊俠・遠程與探索</option>
+            <option value="盜賊">盜賊・潛行與技巧</option>
+            <option value="牧師">牧師・治療與防護</option>
+            <option value="法師">法師・多樣法術</option>
+          </select>
+        </label>
+      </section>
+      <section class="new-character-card" data-new-character="2">
+        <span class="new-character-number" data-i18n="characterTwo">角色二</span>
+        <label><span data-i18n="characterName">角色名稱</span> <input id="newCharacterName2" value="莉亞" maxlength="30"></label>
+        <label><span data-i18n="pronoun">代稱</span>
+          <select id="newCharacterGender2">
+            <option value="女性">她</option>
+            <option value="男性">他</option>
+            <option value="中性">他們</option>
+          </select>
+        </label>
+        <label><span data-i18n="ancestry">種族</span>
+          <select id="newCharacterAncestry2">
+            <option value="人類">人類・適應力強</option>
+            <option value="木精靈">木精靈・敏捷探索</option>
+            <option value="高等精靈" selected>高等精靈・魔法天賦</option>
+            <option value="丘陵矮人">丘陵矮人・堅韌可靠</option>
+            <option value="輕足半身人">輕足半身人・幸運靈巧</option>
+          </select>
+        </label>
+        <label><span data-i18n="className">職業</span>
+          <select id="newCharacterClass2">
+            <option value="戰士">戰士・最容易上手</option>
+            <option value="遊俠">遊俠・遠程與探索</option>
+            <option value="盜賊">盜賊・潛行與技巧</option>
+            <option value="牧師">牧師・治療與防護</option>
+            <option value="法師" selected>法師・多樣法術</option>
+          </select>
+        </label>
+      </section>
+    </div>
+    <div class="new-adventure-actions">
+      <button id="backToTitleButton" type="button" class="secondary-button" data-i18n="backToTitle">返回開始畫面</button>
+      <button id="beginNewAdventureButton" type="button" class="primary-button" data-i18n="beginChapterOne">開始第一章</button>
+    </div>
+  </dialog>
+
+  <dialog id="adjustmentDialog" class="game-dialog adjustment-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <p class="eyebrow">MANUAL STATE CONTROL</p>
+    <h2 data-i18n="manualStateControl">手動調整遊戲數值</h2>
+    <p class="adjustment-intro" data-i18n="manualStateIntro">用於修正 AI 漏掉的變化。每次套用都會保留調整紀錄。</p>
+    <div id="adjustmentContent"></div>
+  </dialog>
+
+  <dialog id="diceDialog" class="game-dialog dice-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <p class="eyebrow">DICE TRAY</p>
+    <h2 data-i18n="fateDice">命運之骰</h2>
+    <p id="diceContext" class="dice-context" data-i18n="freeRoll">自由擲骰</p>
+    <div class="dice-types" id="diceTypes"></div>
+    <div class="dice-controls">
+      <label><span data-i18n="diceCount">顆數</span> <input id="diceCount" type="number" min="1" max="30" step="1" value="1"></label>
+      <label><span data-i18n="diceModifier">加值</span> <input id="diceModifier" type="number" value="0"></label>
+      <label><span data-i18n="diceMode">模式</span>
+        <select id="diceMode">
+          <option value="normal" data-i18n="diceNormal">一般</option>
+          <option value="advantage" selected data-i18n="diceAdvantage">優勢</option>
+          <option value="disadvantage" data-i18n="diceDisadvantage">劣勢</option>
+          <option value="sum" data-i18n="diceSum">多顆相加</option>
+        </select>
+      </label>
+    </div>
+    <button id="rollDiceButton" class="primary-button" data-i18n="rollDice">擲骰</button>
+    <div class="dice-animation-options">
+      <label><input id="diceAnimationEnabled" type="checkbox" checked> <span data-i18n="playDiceAnimation">播放擲骰動畫</span></label>
+      <button id="skipDiceAnimationButton" type="button" hidden data-i18n="showResultNow">立即顯示結果</button>
+    </div>
+    <div id="diceResult" class="dice-result" aria-live="polite" data-i18n="chooseADie">選擇一顆骰子</div>
+    <button id="confirmRollButton" class="primary-button confirm-roll-button" hidden data-i18n="acceptRoll">採用結果並繼續冒險</button>
+  </dialog>
+
+  <dialog id="saveLoadDialog" class="game-dialog save-load-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <p class="eyebrow">CAMPAIGN ARCHIVE</p>
+    <h2 data-i18n="campaignArchive">戰役存檔</h2>
+    <div class="save-mode-tabs" role="tablist" aria-label="存檔操作" data-i18n-aria-label="saveOperation">
+      <button type="button" class="active" data-save-mode="save" data-i18n="saveMode">存檔</button>
+      <button type="button" data-save-mode="load" data-i18n="loadMode">讀檔</button>
+    </div>
+    <p id="saveLoadHint" class="save-load-hint">選擇一個格子儲存目前進度。</p>
+    <div id="saveSlotGrid" class="save-slot-grid"></div>
+    <div class="save-backup-row">
+      <div>
+        <strong data-i18n="externalBackup">外部備份</strong>
+        <small data-i18n="backupJson">下載或匯入 JSON 檔案</small>
+      </div>
+      <div class="button-row">
+        <button id="exportButton" class="secondary-button" type="button" data-i18n="exportBackup">匯出備份</button>
+        <button id="importButton" class="secondary-button" type="button" data-i18n="importBackup">匯入備份</button>
+      </div>
+      <input id="importFile" type="file" accept="application/json" hidden>
+    </div>
+  </dialog>
+
+  <dialog id="settingsDialog" class="game-dialog settings-dialog">
+    <button class="dialog-close" data-close-dialog aria-label="關閉" data-i18n-aria-label="close">×</button>
+    <p class="eyebrow">CAMPAIGN SETTINGS</p>
+    <h2 data-i18n="campaignSettings">戰役設定</h2>
+    <div class="setting-card">
+      <strong data-i18n="dmMode">地下城主模式</strong>
+      <label><span data-i18n="aiService">AI 服務</span>
+        <select id="providerSelect">
+          <option value="gemini">Google Gemini</option>
+          <option value="openai">OpenAI</option>
+          <option value="local" data-i18n="localStory">本機預設劇情</option>
+        </select>
+      </label>
+      <label><span data-i18n="model">模型</span> <input id="modelInput" value="gemini-3.5-flash"></label>
+      <p id="connectionStatus" data-i18n="checkingConnection">正在檢查 AI 連線...</p>
+      <div id="geminiKeySection" class="key-section">
+        <label>Gemini API Key
+          <input id="geminiKeyInput" type="password" autocomplete="off"
+            placeholder="輸入 Gemini API Key" data-i18n-placeholder="enterGeminiKey">
+        </label>
+        <label class="remember-key-option">
+          <input id="rememberGeminiKey" type="checkbox">
+          <span data-i18n="rememberBrowser">儲存在此瀏覽器，下次自動連線</span>
+        </label>
+        <div class="button-row">
+          <button id="connectGeminiButton" class="primary-button" type="button" data-i18n="connectGemini">連接 Gemini</button>
+          <button id="disconnectGeminiButton" class="secondary-button" type="button" data-i18n="clearConnection">清除此連線</button>
+        </div>
+      </div>
+      <div id="openAiKeySection" class="key-section" hidden>
+        <label>OpenAI API Key
+          <input id="openAiKeyInput" type="password" autocomplete="off"
+            placeholder="輸入以 sk- 開頭的 OpenAI API Key" data-i18n-placeholder="enterOpenAiKey">
+        </label>
+        <label class="remember-key-option">
+          <input id="rememberOpenAiKey" type="checkbox">
+          <span data-i18n="rememberBrowser">儲存在此瀏覽器，下次自動連線</span>
+        </label>
+        <div class="button-row">
+          <button id="connectOpenAiButton" class="primary-button" type="button" data-i18n="connectOpenAi">連接 OpenAI</button>
+          <button id="disconnectOpenAiButton" class="secondary-button" type="button" data-i18n="clearConnection">清除此連線</button>
+        </div>
+      </div>
+    </div>
+    <div class="setting-card">
+      <strong data-i18n="saveManagement">存檔管理</strong>
+      <div class="button-row">
+        <button id="openSaveManagerButton" class="secondary-button" type="button" data-i18n="openSaveManager">開啟存檔／讀檔</button>
+        <button id="returnToTitleButton" class="secondary-button" type="button" data-i18n="returnToTitle">回到開始畫面</button>
+        <button id="resetButton" class="danger-button" data-i18n="resetChapter">重設本章</button>
+      </div>
+    </div>
+    <p class="settings-note" data-i18n="apiKeyNote">未勾選時，API Key 只保留到本頁關閉。勾選後會以純文字儲存在這台電腦的瀏覽器中，但不會包含在戰役存檔裡。只建議在自己的電腦使用。</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js?v=40"></script>
+</body>
+</html>
